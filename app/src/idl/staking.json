@@ -1,0 +1,116 @@
+{
+  "version": "0.1.0",
+  "name": "staking",
+  "instructions": [
+    {
+      "name": "initializePool",
+      "accounts": [
+        { "name": "stakingPool", "isMut": true, "isSigner": false },
+        { "name": "stakeMint", "isMut": false, "isSigner": false },
+        { "name": "rewardMint", "isMut": false, "isSigner": false },
+        { "name": "vault", "isMut": true, "isSigner": false },
+        { "name": "rewardVault", "isMut": true, "isSigner": false },
+        { "name": "authority", "isMut": true, "isSigner": true },
+        { "name": "tokenProgram", "isMut": false, "isSigner": false },
+        { "name": "systemProgram", "isMut": false, "isSigner": false },
+        { "name": "rent", "isMut": false, "isSigner": false }
+      ],
+      "args": [{ "name": "rewardRateBps", "type": "u64" }]
+    },
+    {
+      "name": "stake",
+      "accounts": [
+        { "name": "stakingPool", "isMut": true, "isSigner": false },
+        { "name": "userStake", "isMut": true, "isSigner": false },
+        { "name": "vault", "isMut": true, "isSigner": false },
+        { "name": "userTokenAccount", "isMut": true, "isSigner": false },
+        { "name": "owner", "isMut": true, "isSigner": true },
+        { "name": "tokenProgram", "isMut": false, "isSigner": false },
+        { "name": "systemProgram", "isMut": false, "isSigner": false },
+        { "name": "rent", "isMut": false, "isSigner": false }
+      ],
+      "args": [{ "name": "amount", "type": "u64" }]
+    },
+    {
+      "name": "unstake",
+      "accounts": [
+        { "name": "stakingPool", "isMut": true, "isSigner": false },
+        { "name": "userStake", "isMut": true, "isSigner": false },
+        { "name": "vault", "isMut": true, "isSigner": false },
+        { "name": "userTokenAccount", "isMut": true, "isSigner": false },
+        { "name": "owner", "isMut": true, "isSigner": true },
+        { "name": "tokenProgram", "isMut": false, "isSigner": false },
+        { "name": "systemProgram", "isMut": false, "isSigner": false }
+      ],
+      "args": [{ "name": "amount", "type": "u64" }]
+    },
+    {
+      "name": "claimRewards",
+      "accounts": [
+        { "name": "stakingPool", "isMut": false, "isSigner": false },
+        { "name": "userStake", "isMut": true, "isSigner": false },
+        { "name": "rewardVault", "isMut": true, "isSigner": false },
+        { "name": "userRewardAccount", "isMut": true, "isSigner": false },
+        { "name": "owner", "isMut": true, "isSigner": true },
+        { "name": "tokenProgram", "isMut": false, "isSigner": false }
+      ],
+      "args": []
+    },
+    {
+      "name": "fundRewards",
+      "accounts": [
+        { "name": "stakingPool", "isMut": false, "isSigner": false },
+        { "name": "rewardVault", "isMut": true, "isSigner": false },
+        { "name": "authorityRewardAccount", "isMut": true, "isSigner": false },
+        { "name": "authority", "isMut": false, "isSigner": true },
+        { "name": "tokenProgram", "isMut": false, "isSigner": false }
+      ],
+      "args": [{ "name": "amount", "type": "u64" }]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "StakingPool",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "authority", "type": "publicKey" },
+          { "name": "stakeMint", "type": "publicKey" },
+          { "name": "rewardMint", "type": "publicKey" },
+          { "name": "vault", "type": "publicKey" },
+          { "name": "rewardVault", "type": "publicKey" },
+          { "name": "rewardRateBps", "type": "u64" },
+          { "name": "totalStaked", "type": "u64" },
+          { "name": "bump", "type": "u8" }
+        ]
+      }
+    },
+    {
+      "name": "UserStake",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "owner", "type": "publicKey" },
+          { "name": "pool", "type": "publicKey" },
+          { "name": "amount", "type": "u64" },
+          { "name": "rewardsEarned", "type": "u64" },
+          { "name": "lastStakeTimestamp", "type": "u64" },
+          { "name": "bump", "type": "u8" }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    { "code": 6000, "name": "ZeroAmount", "msg": "Le montant doit être supérieur à zéro" },
+    { "code": 6001, "name": "InsufficientStake", "msg": "Solde staké insuffisant" },
+    { "code": 6002, "name": "NoRewardsToClaim", "msg": "Aucune récompense à réclamer" },
+    { "code": 6003, "name": "InsufficientRewardFunds", "msg": "Fonds de récompense insuffisants dans le vault" },
+    { "code": 6004, "name": "InvalidMint", "msg": "Mint du token invalide" },
+    { "code": 6005, "name": "InvalidOwner", "msg": "Propriétaire du compte invalide" },
+    { "code": 6006, "name": "Unauthorized", "msg": "Non autorisé" },
+    { "code": 6007, "name": "ArithmeticOverflow", "msg": "Dépassement arithmétique" }
+  ],
+  "metadata": {
+    "address": "Stk1NGpRoGram111111111111111111111111111111"
+  }
+}
